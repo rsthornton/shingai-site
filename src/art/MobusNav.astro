@@ -5,12 +5,19 @@
 //   Engine (central system):   Theory (inside the bounded system)
 //   Output (applied sink):     Technology (right sink)
 //
-// The flows themselves carry direction (inputs -> engine -> output), so only the four area names
-// are labeled. Each region is a native SVG <a href="/..."> with >=44px mobile hit targets,
-// keyboard focus states, and subtle hover emphasis.
+// Both inputs share circular source geometry; Technology is a squared output sink; Theory sits
+// centered inside the bounded system above its internal feedback machinery. Small arrowheads make
+// flow direction legible even when static or under prefers-reduced-motion. Each region is a native
+// SVG <a href="/..."> with >=44px mobile hit targets, keyboard focus states, and coupled flow hover.
 import Arrow from './Arrow.astro';
-import { ground } from './geom';
+import { ground, head } from './geom';
 import './art.css';
+
+// Small directional arrowheads (s = 4.8) pointing into the ports / output sink so flow direction
+// reads cleanly in static screenshots and reduced-motion mode without crowding the ports.
+const mindHead = head(74.8, 96.5, Math.atan2(98 - 86, 80 - 38), 4.8);
+const societyHead = head(77.8, 146.6, Math.atan2(146 - 152, 82 - 38), 4.8);
+const techHead = head(280.2, 106.1, Math.atan2(106 - 108, 282 - 240), 4.8);
 ---
 
 <nav class="mobus-nav" aria-label="Research areas diagram">
@@ -23,52 +30,55 @@ import './art.css';
 
     <!-- Flows connecting inputs -> engine -> output (ambient non-interactive layer) -->
     <g aria-hidden="true">
-      <g class="t fl">
-        <path d="M38 86 L80 98" />
+      <g class="t flow-ext flow-mind">
+        <path d="M40 86 L74 96.3" class="fl" />
+        <path d={mindHead} class="h" />
       </g>
-      <g class="o fl">
-        <path d="M38 152 L82 146" />
+      <g class="o flow-ext flow-society">
+        <path d="M40 152 L77 146.7" class="fl" />
+        <path d={societyHead} class="h" />
       </g>
-      <g class="p fl">
-        <path d="M240 108 L282 106" />
+      <g class="p flow-ext flow-tech">
+        <path d="M244 108 L279.5 106.1" class="fl" />
+        <path d={techHead} class="h" />
       </g>
-      <g class="o d">
-        <path d="M188 128 L172 198" />
+      <g class="m d flow-sink">
+        <path d="M188 134 L172 198" />
       </g>
-      <path d={ground(172, 200)} class="k" />
+      <path d={ground(172, 200)} class="m" />
     </g>
 
     <!-- Central engine: Theory -->
     <a class="area-node area-theory" href="/theory" aria-label="Theory — central systems engine">
       <circle cx="160" cy="120" r="85" class="ring" />
       <circle cx="160" cy="120" r="80" class="k fw body" />
-      <g class="t">
-        <path d="M110 100 L180 118" class="fl" />
+      <g class="t flow-int flow-mind">
+        <path d="M110 107 L180 125" class="fl" />
       </g>
-      <g class="o">
-        <path d="M84 146 L124 150 L180 124" class="fl" />
+      <g class="o flow-int flow-society">
+        <path d="M84 146 L124 157 L180 131" class="fl" />
       </g>
-      <g class="p">
-        <path d="M196 118 L240 108" class="fl" />
+      <g class="p flow-int flow-tech">
+        <path d="M196 125 L240 108" class="fl" />
       </g>
-      <Arrow a={[188, 106]} b={[118, 92]} bend={18} class="g d" gapA={8} gapB={10} />
+      <Arrow a={[188, 113]} b={[118, 99]} bend={16} class="g d" gapA={8} gapB={10} />
       <rect x="77" y="95" width="7" height="7" class="k fw" />
       <rect x="80" y="143" width="7" height="7" class="k fw" />
       <rect x="237" y="104" width="7" height="7" class="k fw" />
       <rect x="168" y="196" width="7" height="7" class="k fw" />
-      <circle cx="110" cy="100" r="9" class="n" />
-      <circle cx="124" cy="150" r="9" class="n" />
-      <circle cx="188" cy="118" r="12" class="n" />
-      <text x="160" y="66" class="area-label">
+      <circle cx="110" cy="107" r="9" class="n" />
+      <circle cx="124" cy="157" r="9" class="n" />
+      <circle cx="188" cy="125" r="12" class="n" />
+      <text x="160" y="68" class="area-label">
         Theory
       </text>
     </a>
 
     <!-- Input 1 (top-left): Mind -->
     <a class="area-node area-mind" href="/mind" aria-label="Mind — object of study">
-      <rect x="-8" y="42" width="68" height="64" rx="6" class="hit" />
-      <circle cx="26" cy="86" r="12" class="t ft shape" />
-      <text x="26" y="59" class="area-label">
+      <rect x="-8" y="38" width="68" height="68" rx="6" class="hit" />
+      <circle cx="26" cy="86" r="14" class="t ft shape" />
+      <text x="26" y="54" class="area-label">
         Mind
       </text>
     </a>
@@ -76,17 +86,17 @@ import './art.css';
     <!-- Input 2 (bottom-left): Society -->
     <a class="area-node area-society" href="/society" aria-label="Society — object of study">
       <rect x="-8" y="132" width="68" height="66" rx="6" class="hit" />
-      <rect x="14" y="140" width="24" height="24" rx="3" class="o fo shape" />
-      <text x="26" y="182" class="area-label">
+      <circle cx="26" cy="152" r="14" class="o fo shape" />
+      <text x="26" y="184" class="area-label">
         Society
       </text>
     </a>
 
     <!-- Output (right): Technology -->
     <a class="area-node area-technology" href="/technology" aria-label="Technology — output">
-      <rect x="248" y="84" width="94" height="68" rx="6" class="hit" />
-      <rect x="282" y="94" width="24" height="24" rx="3" class="p fp shape" />
-      <text x="294" y="136" class="area-label">
+      <rect x="248" y="80" width="94" height="74" rx="6" class="hit" />
+      <rect x="282" y="92" width="28" height="28" rx="4" class="p fp shape" />
+      <text x="296" y="138" class="area-label">
         Technology
       </text>
     </a>
@@ -109,6 +119,12 @@ import './art.css';
       fill 120ms ease,
       stroke 120ms ease;
   }
+  .flow-ext,
+  .flow-int {
+    transition:
+      stroke-width 120ms ease,
+      opacity 120ms ease;
+  }
   .area-node {
     cursor: pointer;
     outline: none;
@@ -116,7 +132,7 @@ import './art.css';
   .area-node .area-label {
     fill: var(--link);
     stroke: none;
-    font: 600 15px var(--serif);
+    font: 600 15.5px var(--serif);
     font-style: normal;
     text-anchor: middle;
     text-decoration: underline;
@@ -145,6 +161,13 @@ import './art.css';
     fill: var(--tint);
     fill-opacity: 0.65;
   }
+  .area-node:active .hit {
+    fill: var(--mark);
+    fill-opacity: 0.55;
+  }
+  .area-node:active .shape {
+    fill-opacity: 0.6;
+  }
   .area-node:focus-visible .hit,
   .area-theory:focus-visible .ring {
     stroke: var(--accent);
@@ -154,8 +177,24 @@ import './art.css';
     stroke: var(--accent);
     stroke-width: 2.2;
   }
+  .area-theory:active .body {
+    fill: var(--tint);
+  }
   .area-theory:hover .n,
   .area-theory:focus-visible .n {
     stroke-width: 2;
+  }
+
+  /* Coupled flow highlighting: hovering or focusing any area emphasizes its connected flow lines. */
+  .diagram:has(.area-mind:is(:hover, :focus-visible)) .flow-mind,
+  .diagram:has(.area-society:is(:hover, :focus-visible)) .flow-society,
+  .diagram:has(.area-technology:is(:hover, :focus-visible)) .flow-tech,
+  .diagram:has(.area-theory:is(:hover, :focus-visible)) :is(.flow-ext, .flow-int) {
+    stroke-width: 2.6;
+  }
+  .diagram:has(.area-mind:is(:hover, :focus-visible)) :is(.flow-society, .flow-tech),
+  .diagram:has(.area-society:is(:hover, :focus-visible)) :is(.flow-mind, .flow-tech),
+  .diagram:has(.area-technology:is(:hover, :focus-visible)) :is(.flow-mind, .flow-society) {
+    opacity: 0.45;
   }
 </style>

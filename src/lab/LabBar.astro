@@ -115,6 +115,8 @@ const lists = {
           o.drawing = l[0].id;
         }
         var isDiagram = o.intro === 'diagram';
+        var homeEl = document.querySelector('[data-home]');
+        if (homeEl) homeEl.classList.toggle('home-diagram', isDiagram);
         var wrap = document.querySelector('[data-art-wrap]');
         if (wrap) wrap.classList.toggle('art-diagram', isDiagram);
         var diagramEl = document.querySelector('[data-diagram-art]');

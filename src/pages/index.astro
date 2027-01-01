@@ -22,7 +22,7 @@ const dots = ['var(--frost-4)', 'var(--aurora-orange)', 'var(--aurora-purple)'];
 ---
 
 <BaseLayout title={name}>
-  <section class="home">
+  <section class:list={['home', { 'home-diagram': look.intro === 'diagram' }]} data-home>
     <div class:list={['art', { 'art-diagram': look.intro === 'diagram' }]} data-art-wrap>
       {hasIntro('diagram') && (
         <div data-diagram-art hidden={look.intro !== 'diagram'}>
@@ -122,18 +122,24 @@ const dots = ['var(--frost-4)', 'var(--aurora-orange)', 'var(--aurora-purple)'];
     text-align: center;
     padding: 2vh 0 12vh;
   }
+  .home-diagram {
+    padding: 0 0 8vh;
+  }
   .art {
     width: min(400px, 86vw);
     margin-bottom: 36px;
   }
   .art-diagram {
-    width: min(460px, 92vw);
-    margin-bottom: 32px;
+    width: min(580px, 100%);
+    margin-bottom: 24px;
   }
   h1 {
     font: 600 2.4rem/1.1 var(--serif);
     letter-spacing: -0.015em;
     margin: 0;
+  }
+  .home-diagram h1 {
+    font-size: clamp(1.9rem, 3.6vw, 2.4rem);
   }
   .who {
     max-width: 32em;
@@ -141,6 +147,11 @@ const dots = ['var(--frost-4)', 'var(--aurora-orange)', 'var(--aurora-purple)'];
     color: var(--ink-2);
     font-size: 1.08rem;
     line-height: 1.7;
+  }
+  .home-diagram .who {
+    margin-top: 12px;
+    font-size: 1.04rem;
+    line-height: 1.65;
   }
   .label {
     margin: 20px 0 8px;
@@ -213,6 +224,9 @@ const dots = ['var(--frost-4)', 'var(--aurora-orange)', 'var(--aurora-purple)'];
   @media (min-width: 900px) {
     h1 {
       font-size: 3.2rem;
+    }
+    .home-diagram h1 {
+      font-size: 2.4rem;
     }
   }
 </style>
