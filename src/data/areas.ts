@@ -123,3 +123,24 @@ export function getArea(slug: AreaSlug): Area {
   if (!area) throw new Error(`Unknown area: ${slug}`);
   return area;
 }
+
+export function areasForProject(title: string): Area[] {
+  return areas.filter((a) => a.projects.some((p) => p.title === title));
+}
+
+export function areasForTalk(title: string): Area[] {
+  return areas.filter((a) => a.writing.some((w) => w.title === title));
+}
+
+export function upcomingProjects(): { project: AreaProject; areas: Area[] }[] {
+  const byTitle = new Map<string, { project: AreaProject; areas: Area[] }>();
+  for (const area of areas) {
+    for (const p of area.projects) {
+      if (p.href) continue;
+      const existing = byTitle.get(p.title);
+      if (existing) existing.areas.push(area);
+      else byTitle.set(p.title, { project: p, areas: [area] });
+    }
+  }
+  return [...byTitle.values()];
+}
