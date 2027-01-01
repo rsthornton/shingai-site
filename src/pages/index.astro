@@ -4,14 +4,15 @@
 // rendered (hidden) so the toolbar can switch between them; production renders only the chosen ones.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Drawing from '../art/Drawing.astro';
+import MobusNav from '../art/MobusNav.astro';
 import { drawings } from '../art/registry';
 import { name, claim, who, theory, studying, aim, urls, look } from '../data/site';
 import { projects } from '../data/projects';
 import { areas } from '../data/areas';
 
 const dev = import.meta.env.DEV;
-const shown = dev ? drawings.map((d) => d.id) : [look.drawing];
-const intros = ['who', 'working', 'work-first', 'line', 'studying', 'instruments', 'areas'] as const;
+const shown = dev ? drawings.map((d) => d.id) : look.intro === 'diagram' ? [] : [look.drawing];
+const intros = ['who', 'working', 'work-first', 'line', 'studying', 'instruments', 'areas', 'diagram'] as const;
 const hasIntro = (v: (typeof intros)[number]) => dev || look.intro === v;
 
 const halcyonic = 'Halcyonic Systems';
@@ -22,9 +23,14 @@ const dots = ['var(--frost-4)', 'var(--aurora-orange)', 'var(--aurora-purple)'];
 
 <BaseLayout title={name}>
   <section class="home">
-    <div class="art">
+    <div class:list={['art', { 'art-diagram': look.intro === 'diagram' }]} data-art-wrap>
+      {hasIntro('diagram') && (
+        <div data-diagram-art hidden={look.intro !== 'diagram'}>
+          <MobusNav />
+        </div>
+      )}
       {shown.map((id) => (
-        <div data-art={id} hidden={id !== look.drawing}>
+        <div data-art={id} hidden={look.intro === 'diagram' || id !== look.drawing}>
           <Drawing id={id} />
         </div>
       ))}
@@ -67,6 +73,12 @@ const dots = ['var(--frost-4)', 'var(--aurora-orange)', 'var(--aurora-purple)'];
             </li>
           ))}
         </ul>
+      </div>
+    )}
+
+    {hasIntro('diagram') && (
+      <div data-intro="diagram" hidden={look.intro !== 'diagram'}>
+        <p class="who">{aim}</p>
       </div>
     )}
 
@@ -113,6 +125,10 @@ const dots = ['var(--frost-4)', 'var(--aurora-orange)', 'var(--aurora-purple)'];
   .art {
     width: min(400px, 86vw);
     margin-bottom: 36px;
+  }
+  .art-diagram {
+    width: min(460px, 92vw);
+    margin-bottom: 32px;
   }
   h1 {
     font: 600 2.4rem/1.1 var(--serif);

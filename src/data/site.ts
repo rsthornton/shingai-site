@@ -54,14 +54,14 @@ export const urls = {
  * overrides it live (README § Dev mode) and offers the line to paste back here.
  *   drawing: an id from src/art/registry.ts      palette: 'navy' | 'frost' | 'teal' | 'plum'
  *   ink: drawing 'color' or 'mono' (one color)   heading: 'ink' | 'accent'
- *   intro: 'who' | 'working' | 'work-first' | 'line' | 'studying' | 'instruments' | 'areas'
+ *   intro: 'who' | 'working' | 'work-first' | 'line' | 'studying' | 'instruments' | 'areas' | 'diagram'
  */
 export interface Look {
   drawing: string;
   palette: 'navy' | 'frost' | 'teal' | 'plum';
   ink: 'color' | 'mono';
   heading: 'ink' | 'accent';
-  intro: 'who' | 'working' | 'work-first' | 'line' | 'studying' | 'instruments' | 'areas';
+  intro: 'who' | 'working' | 'work-first' | 'line' | 'studying' | 'instruments' | 'areas' | 'diagram';
 }
 
 export const look: Look = {
@@ -69,5 +69,5 @@ export const look: Look = {
   palette: 'navy',
   ink: 'color',
   heading: 'accent',
-  intro: 'areas',
+  intro: 'diagram',
 };
