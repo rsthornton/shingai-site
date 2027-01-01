@@ -2,22 +2,23 @@
 // Interactive homepage diagram: George Mobus's system-in-its-environment figure with the four
 // research areas wired directly to its four structural roles:
 //   Inputs (objects of study): Mind (top-left source) and Society (bottom-left source)
-//   Engine (central system):   Theory (bounded system, internal flows, feedback loop)
+//   Engine (central system):   Theory (inside the bounded system)
 //   Output (applied sink):     Technology (right sink)
 //
-// Each region is a native SVG <a href="/..."> with an expanded hit target (>=44px on mobile),
-// keyboard focus state, subtle hover emphasis, and serif link styling matching the site.
+// The flows themselves carry direction (inputs -> engine -> output), so only the four area names
+// are labeled. Each region is a native SVG <a href="/..."> with >=44px mobile hit targets,
+// keyboard focus states, and subtle hover emphasis.
 import Arrow from './Arrow.astro';
 import { ground } from './geom';
 import './art.css';
 ---
 
 <nav class="mobus-nav" aria-label="Research areas diagram">
-  <svg class="art diagram" viewBox="-10 -14 356 244" role="img" aria-labelledby="mobus-nav-title mobus-nav-desc">
+  <svg class="art diagram" viewBox="-10 26 356 200" role="img" aria-labelledby="mobus-nav-title mobus-nav-desc">
     <title id="mobus-nav-title">Research areas: Mind and Society into Theory, producing Technology</title>
     <desc id="mobus-nav-desc">
-      Interactive system diagram. Select Mind or Society on the left inputs, Theory in the central system, or Technology
-      on the right output to open each research area.
+      Interactive system diagram. Mind and Society flow into Theory at the center, which outputs Technology. Select any
+      of the four areas to open its page.
     </desc>
 
     <!-- Flows connecting inputs -> engine -> output (ambient non-interactive layer) -->
@@ -39,7 +40,7 @@ import './art.css';
 
     <!-- Central engine: Theory -->
     <a class="area-node area-theory" href="/theory" aria-label="Theory — central systems engine">
-      <rect x="118" y="-10" width="84" height="44" rx="6" class="hit" />
+      <circle cx="160" cy="120" r="85" class="ring" />
       <circle cx="160" cy="120" r="80" class="k fw body" />
       <g class="t">
         <path d="M110 100 L180 118" class="fl" />
@@ -58,47 +59,35 @@ import './art.css';
       <circle cx="110" cy="100" r="9" class="n" />
       <circle cx="124" cy="150" r="9" class="n" />
       <circle cx="188" cy="118" r="12" class="n" />
-      <text x="160" y="6" class="area-label">
+      <text x="160" y="66" class="area-label">
         Theory
-      </text>
-      <text x="160" y="24" class="area-role">
-        engine
       </text>
     </a>
 
     <!-- Input 1 (top-left): Mind -->
-    <a class="area-node area-mind" href="/mind" aria-label="Mind — object of study (input)">
-      <rect x="-8" y="27" width="68" height="78" rx="6" class="hit" />
+    <a class="area-node area-mind" href="/mind" aria-label="Mind — object of study">
+      <rect x="-8" y="42" width="68" height="64" rx="6" class="hit" />
       <circle cx="26" cy="86" r="12" class="t ft shape" />
-      <text x="26" y="43" class="area-label">
+      <text x="26" y="59" class="area-label">
         Mind
-      </text>
-      <text x="26" y="61" class="area-role">
-        input
       </text>
     </a>
 
     <!-- Input 2 (bottom-left): Society -->
-    <a class="area-node area-society" href="/society" aria-label="Society — object of study (input)">
-      <rect x="-8" y="132" width="68" height="80" rx="6" class="hit" />
+    <a class="area-node area-society" href="/society" aria-label="Society — object of study">
+      <rect x="-8" y="132" width="68" height="66" rx="6" class="hit" />
       <rect x="14" y="140" width="24" height="24" rx="3" class="o fo shape" />
-      <text x="26" y="181" class="area-label">
+      <text x="26" y="182" class="area-label">
         Society
-      </text>
-      <text x="26" y="199" class="area-role">
-        input
       </text>
     </a>
 
     <!-- Output (right): Technology -->
     <a class="area-node area-technology" href="/technology" aria-label="Technology — output">
-      <rect x="248" y="84" width="94" height="82" rx="6" class="hit" />
+      <rect x="248" y="84" width="94" height="68" rx="6" class="hit" />
       <rect x="282" y="94" width="24" height="24" rx="3" class="p fp shape" />
       <text x="294" y="136" class="area-label">
         Technology
-      </text>
-      <text x="294" y="154" class="area-role">
-        output
       </text>
     </a>
   </svg>
@@ -111,10 +100,11 @@ import './art.css';
   .diagram {
     overflow: visible;
   }
-  .hit {
+  .hit,
+  .ring {
     fill: transparent;
     stroke: transparent;
-    stroke-width: 1.2;
+    stroke-width: 1.4;
     transition:
       fill 120ms ease,
       stroke 120ms ease;
@@ -133,15 +123,6 @@ import './art.css';
     text-underline-offset: 3px;
     text-decoration-thickness: 1px;
     transition: fill 120ms ease;
-  }
-  .area-node .area-role {
-    fill: var(--muted);
-    stroke: none;
-    font: 500 9.5px var(--mono);
-    font-style: normal;
-    text-anchor: middle;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
   }
   .area-node .shape,
   .area-node .body {
@@ -164,7 +145,8 @@ import './art.css';
     fill: var(--tint);
     fill-opacity: 0.65;
   }
-  .area-node:focus-visible .hit {
+  .area-node:focus-visible .hit,
+  .area-theory:focus-visible .ring {
     stroke: var(--accent);
   }
   .area-theory:hover .body,
