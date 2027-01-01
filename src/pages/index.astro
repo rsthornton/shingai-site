@@ -7,10 +7,11 @@ import Drawing from '../art/Drawing.astro';
 import { drawings } from '../art/registry';
 import { name, claim, who, theory, studying, aim, urls, look } from '../data/site';
 import { projects } from '../data/projects';
+import { areas } from '../data/areas';
 
 const dev = import.meta.env.DEV;
 const shown = dev ? drawings.map((d) => d.id) : [look.drawing];
-const intros = ['who', 'working', 'work-first', 'line', 'studying', 'instruments'] as const;
+const intros = ['who', 'working', 'work-first', 'line', 'studying', 'instruments', 'areas'] as const;
 const hasIntro = (v: (typeof intros)[number]) => dev || look.intro === v;
 
 const halcyonic = 'Halcyonic Systems';
@@ -66,6 +67,20 @@ const dots = ['var(--frost-4)', 'var(--aurora-orange)', 'var(--aurora-purple)'];
             </li>
           ))}
         </ul>
+      </div>
+    )}
+
+    {hasIntro('areas') && (
+      <div data-intro="areas" hidden={look.intro !== 'areas'}>
+        <p class="who">{aim}</p>
+        <nav class="areas" aria-label="Research areas">
+          {areas.map((a) => (
+            <a href={`/${a.slug}`}>
+              <span class="dot" style={`background:${a.dot}`} aria-hidden="true" />
+              {a.label}
+            </a>
+          ))}
+        </nav>
       </div>
     )}
 
@@ -145,6 +160,34 @@ const dots = ['var(--frost-4)', 'var(--aurora-orange)', 'var(--aurora-purple)'];
   }
   .blurb {
     color: var(--ink-2);
+  }
+  .areas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px clamp(18px, 4vw, 44px);
+    margin: 34px auto 0;
+  }
+  .areas a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 2px;
+    font: 600 clamp(1.1rem, 2.8vw, 1.5rem)/1.3 var(--serif);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+    white-space: nowrap;
+  }
+  .areas a:hover {
+    color: var(--ink);
+  }
+  .areas .dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 9px;
   }
   .theory {
     max-width: 34em;

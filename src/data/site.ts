@@ -2,7 +2,7 @@
 // Projects are in projects.ts, talks in talks.ts, and the writing list is assembled in writing.ts.
 
 /** Shown in the footer as the last update; bump it when the copy changes. */
-export const updated = '2026-11-25';
+export const updated = '2026-12-31';
 
 export const name = 'Shingai Thornton';
 
@@ -54,14 +54,14 @@ export const urls = {
  * overrides it live (README § Dev mode) and offers the line to paste back here.
  *   drawing: an id from src/art/registry.ts      palette: 'navy' | 'frost' | 'teal' | 'plum'
  *   ink: drawing 'color' or 'mono' (one color)   heading: 'ink' | 'accent'
- *   intro: 'who' | 'working' | 'work-first' | 'line' | 'studying' | 'instruments'
+ *   intro: 'who' | 'working' | 'work-first' | 'line' | 'studying' | 'instruments' | 'areas'
  */
 export interface Look {
   drawing: string;
   palette: 'navy' | 'frost' | 'teal' | 'plum';
   ink: 'color' | 'mono';
   heading: 'ink' | 'accent';
-  intro: 'who' | 'working' | 'work-first' | 'line' | 'studying' | 'instruments';
+  intro: 'who' | 'working' | 'work-first' | 'line' | 'studying' | 'instruments' | 'areas';
 }
 
 export const look: Look = {
@@ -69,5 +69,5 @@ export const look: Look = {
   palette: 'navy',
   ink: 'color',
   heading: 'accent',
-  intro: 'instruments',
+  intro: 'areas',
 };

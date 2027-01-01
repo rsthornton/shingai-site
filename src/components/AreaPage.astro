@@ -1,0 +1,191 @@
+---
+// Shared template for top-level research area pages (/theory, /mind, /society, /technology).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { name } from '../data/site';
+import { areas, type Area } from '../data/areas';
+
+interface Props {
+  area: Area;
+}
+
+const { area } = Astro.props;
+---
+
+<BaseLayout title={`${area.label} | ${name}`} description={area.description} doc>
+  <article class="area">
+    <nav class="switcher" aria-label="Research areas">
+      {areas.map((a) => (
+        <a href={`/${a.slug}`} aria-current={a.slug === area.slug ? 'page' : undefined}>
+          <span class="dot" style={`background:${a.dot}`} aria-hidden="true" />
+          {a.label}
+        </a>
+      ))}
+    </nav>
+
+    <h1>{area.label}</h1>
+
+    <p class="question">{area.question}</p>
+
+    {area.projects.length > 0 && (
+      <section class="section" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <ul class="items">
+          {area.projects.map((p) => (
+            <li>
+              <div class="row">
+                {p.href ? <a href={p.href}>{p.title}</a> : <strong>{p.title}</strong>}
+                {p.status && <span class="status">{p.status}</span>}
+              </div>
+              <p>{p.blurb}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {area.writing.length > 0 && (
+      <section class="section" aria-labelledby="writing-heading">
+        <h2 id="writing-heading">Writing &amp; talks</h2>
+        <ul class="items">
+          {area.writing.map((w) => (
+            <li>
+              <div class="row">
+                <a href={w.href}>{w.title}</a>
+                <span class="meta">{w.meta}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <nav class="area-foot" aria-label="Related navigation">
+      <a href="/">← Home</a>
+      <a href="/projects">All projects →</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px clamp(14px, 4vw, 32px);
+    margin: 0 0 28px;
+    border-bottom: var(--edge);
+  }
+  .switcher a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font: 500 15px/1.4 var(--sans);
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: 6px 0 10px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .switcher a:hover {
+    color: var(--ink);
+  }
+  .switcher [aria-current='page'] {
+    color: var(--ink);
+    font-weight: 600;
+    border-bottom-color: var(--accent);
+  }
+  .dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+
+  h1 {
+    font: 600 clamp(2.1rem, 4.5vw, 2.75rem)/1.12 var(--serif);
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+  }
+  .question {
+    font: 400 clamp(1.15rem, 2.2vw, 1.32rem)/1.6 var(--serif);
+    color: var(--ink);
+    margin: 0 0 36px;
+    text-wrap: pretty;
+  }
+
+  .section {
+    margin-top: 36px;
+  }
+  h2 {
+    font: 600 1.45rem/1.2 var(--serif);
+    margin: 0 0 12px;
+  }
+  .items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-bottom: var(--edge);
+  }
+  .items li {
+    padding: 13px 0;
+    border-top: var(--edge);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+  .row a,
+  .row strong {
+    font-weight: 600;
+  }
+  .row strong {
+    color: var(--ink);
+  }
+  .status {
+    font: 500 12px var(--mono);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--teal-ink);
+  }
+  .meta {
+    font: 13px var(--mono);
+    color: var(--muted);
+  }
+  .items p {
+    margin: 4px 0 0;
+    font-size: 0.96rem;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  .area-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 24px;
+    margin-top: 32px;
+    font-size: 15px;
+  }
+  .area-foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (max-width: 600px) {
+    .switcher {
+      margin-bottom: 20px;
+    }
+    .question {
+      margin-bottom: 28px;
+    }
+    .section {
+      margin-top: 28px;
+    }
+  }
+</style>
