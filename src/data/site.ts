@@ -2,7 +2,7 @@
 // Projects are in projects.ts, talks in talks.ts, and the writing list is assembled in writing.ts.
 
 /** Shown in the footer as the last update; bump it when the copy changes. */
-export const updated = '2026-12-31';
+export const updated = '2027-01-02';
 
 export const name = 'Shingai Thornton';
 
